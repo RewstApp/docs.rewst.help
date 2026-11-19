@@ -234,6 +234,16 @@ When a user opens this link:
 
 This ensures that users always land on the right form instance without needing to know or select their organization manually. Use a dynamic form link whenever you have a form that multiple organizations or users need to access, or when you want to provide a single, easy-to-share URL rather than multiple specific links.
 
+### Form permissions
+
+Click <img src="../../../.gitbook/assets/Screenshot 2026-11-19 at 11.06.28 AM.png" alt="" data-size="line">in the top right corner of the Form Builder screen to open the specific permissions for that form. The three Member, Editor, and Owner tabs each contain the same fields with those settings to be applied to that role.
+
+* Enter the roles you wish to apply to the form.
+* Enter the organizations you want to access the form.
+* The Organizations & All Sub-Organizations drop-down selector
+* The Exclude Organizations drop-down selector
+* The Check Authorization submenu lets you pick a user to check if that individual has access to the form.&#x20;
+
 ### Dates in forms
 
 {% hint style="info" %}
