@@ -12,6 +12,52 @@ As of 2026, our Dev updates now include our Crate Marketplace updates in the sam
 {% endhint %}
 
 {% updates format="numeric" %}
+{% update date="2026-11-20" %}
+## 💻 November 20, 2026 - Dev update
+
+<details>
+
+<summary><strong>New features and items</strong></summary>
+
+* **General**
+  * Updated the Rewst Classic login page with a new "Welcome to Rewst Classic" design
+* **Workflows**
+  * Marked the Core - Time Interval trigger as deprecated. It now shows "(Deprecated)" with a prompt to use the Cron Job trigger instead, and existing Time Interval triggers keep running as before
+
+</details>
+
+<details>
+
+<summary><strong>Bug fixes and chores</strong></summary>
+
+* **Integrations**
+  * Fixed an issue where Google Workspace Admin actions could fail for an org that looked mapped but wasn't, and added a button to fix those mappings
+  * Fixed an issue where the NinjaOne List Devices (Detailed) action returned only the first 200 devices
+  * Fixed an issue where new Addigy policies and tenants didn't appear in the organization mapping dropdown after Refresh Options, and policies with several MDM profiles were listed more than once
+  * Fixed an issue where SuperOps organization mapping and list actions such as List Tickets returned only the first 100 clients or tickets
+  * Updated the Generic GraphQL Request action to check raw queries against the list of allowed operations even when Operation Type is left blank
+  * Fixed an issue where some Generic GraphQL Request raw queries, such as runWorkflow, runWorkflowTrigger, workflowStatsByOrg and roles, were blocked
+* **Workflows**
+  * Fixed an issue where saving or publishing a workflow could fail after restoring an earlier version from its history
+  * Updated Cron Job triggers so a trigger with no usable schedule is disabled automatically instead of staying enabled without ever running
+  * Fixed an issue where a long-running Jinja render could occasionally run past its timeout
+* **Crates**
+  * [Microsoft: User Onboarding](../../documentation/crates/existing-crate-documentation/microsoft-user-onboarding-crate-v2/)
+    * Final password now documented only once via `document_password_in_external_systems` after it's set&#x20;
+    * `store_in_ticket`/`use_psa` now follow org variable `psa_store_password_in_ticket="true"` even when the form's Store password in ticket box is left unticked
+    * Added a new `skip_ticket_documentation` input. When it's true, the temporary-password ticket note is skipped.
+
+</details>
+
+<details>
+
+<summary><strong>Coming soon</strong></summary>
+
+* Granular permissions
+
+</details>
+{% endupdate %}
+
 {% update date="2026-11-13" %}
 ## 💻 November 13, 2026 - Dev update
 

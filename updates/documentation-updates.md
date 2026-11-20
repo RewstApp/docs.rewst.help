@@ -11,6 +11,12 @@ To subscribe to this feed, click **RSS feed** in the top right corner of the pag
 {% endhint %}
 
 {% updates format="numeric" %}
+{% update date="2026-11-19" %}
+## ✍️ November 20, 2026 - Recently updated documentation
+
+* [Updated documentation on permissions set in Form Builder](../documentation/automations/forms/intro-to-forms.md#form-permissions)
+{% endupdate %}
+
 {% update date="2026-11-13" %}
 ## ✍️ November 13, 2026 - Recently updated documentation
 
