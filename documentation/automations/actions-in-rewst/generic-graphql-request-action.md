@@ -36,7 +36,7 @@ The Rewst Classic GraphQL generic request action is used for making authenticate
 
 <figure><img src="../../../.gitbook/assets/Screenshot 2026-04-22 at 10.53.52 AM.png" alt=""><figcaption></figcaption></figure>
 
-Make your choices in the **Parameters** tab of the action's settings to set it up in your workflow:
+Make your choices in the Parameters tab of the action's settings to set it up in your workflow:
 
 * **Operation type**: Choose the type of GraphQL operation, **query** or **mutation**
 * **Graph operation**: The name of the specific GraphQL operation to execute
@@ -78,6 +78,12 @@ The set of fields exposed in each `<Object>WhereInput` type is hand-curated by R
 Use `search` whenever you need anything other than strict equality, or any time the field you want to filter on isn't exposed by `where`.
 
 Example: `isEnabled` is not on `OrganizationWhereInput`, but it **is** on `OrganizationSearchInput`.
+
+### Admin approval process: User invites
+
+When a workflow sends a regular user invite, it goes out immediately. An invite that grants the Admin role is held until a human admin in your organization approves it, and only then is the invite email sent. This makes sure a person signs off on every new admin.&#x20;
+
+Admins approve pending invites from the org's user invites list. You can't turn admin approval off, because it's part of how Rewst works. Regular invites aren't affected, and an admin invite goes out as soon as it's approved. The one exception is temporary enablement. If an organization opts-in to have user, invite or role operations enabled for Generic GraphQL, its workflows can change users' roles and manage users without admin approval. Before Rewst enables this, an admin of the organization must confirm that they accept that risk.
 
 ## Generic GraphQL request action usage examples
 
@@ -1755,6 +1761,46 @@ There is no `where`/`search`/pagination. Scoping is solely `managingOrgId`.
 
 </details>
 
+<details>
+
+<summary><code>managedAndSubOrganizations</code>-Retrieves an organization and every organization under it.</summary>
+
+**GraphQL schema**
+
+```graphql
+managedAndSubOrganizations(
+parentOrgId: ID!
+search: OrganizationSearchInput
+limit: Int
+offset: Int
+hasTagIds: [ID]
+order: [[String!]!] = [["name"]]
+): [Organization!]!Is where or search mandatory?
+```
+
+**`OrganizationSearchInput` supported fields**
+
+* `createdAt`: `string_comparison_exp`
+* `id`: `id_comparison_exp`
+* `installedPacks`: `PackSearchInput`
+* `isDeleted`, `isEnabled`, `isInternal`, `isOnboarding`, `isStaff`: `bool_comparison_exp`
+* `managedOrgs`, `managingOrg`: `OrganizationSearchInput`
+* `managingOrgId`: `id_comparison_exp`
+* `name`, `orgSlug`, `rocSiteId`: `string_comparison_exp`
+* `resultsRetentionDays`: `int_comparison_exp`
+* `tags`: `TagSearchInput`
+* `users`: `UserSearchInput`
+
+**Is** `where` **or** `search` **mandatory?**
+
+No. `parentOrgId` is required; `search` is optional.
+
+* The results include the parent organization itself and every organization under it.
+* There is no default `limit`. For large organization trees, set `limit` and page with `offset`.
+* `hasTagIds` returns only organizations that have **all** of the listed tags.
+
+</details>
+
 #### **Pack action option queries**
 
 <details>
@@ -2340,6 +2386,34 @@ permissions(where: PermissionWhereInput): [Permission!]!
 **Is `where` or `search` mandatory?**
 
 There is no `search` input and no `limit`/`offset`. Scope to a specific object to keep result sets small (typically `objectId` + `objectType`).
+
+</details>
+
+#### **Role queries**
+
+<details>
+
+<summary><code>roles</code>-Retrieves the custom roles in your organization and the organizations it manages.</summary>
+
+**GraphQL schema**
+
+```graphql
+roles(where: RoleWhereInput): [Role!]!
+
+input RoleWhereInput {
+  id: ID
+  name: String
+  orgId: ID
+}
+```
+
+**Is** `where` **or** `search` **mandatory?**\
+No.
+
+* Without `where`, it returns the custom roles in your organization and in every organization you manage.
+* Use `where.orgId` to limit results to one organization, or `where.name` to look up a role by name.
+* Only custom roles are returned. Built-in roles such as Admin and Member aren't included.
+* There's no paging.
 
 </details>
 
@@ -4339,6 +4413,37 @@ Yes - `where: { workflowId }`, `limit`, `offset`. `workflow_tasks` is large — 
 
 </details>
 
+<details>
+
+<summary><code>workflowStatsByOrg</code>-Retrieves execution and time-saved totals per workflow for an organization over a date range.</summary>
+
+**GraphQL schema**
+
+```graphql
+workflowStatsByOrg(orgId: ID!, startDate: String!, endDate: String!): [WorkflowStatsByOrg!]!
+
+type WorkflowStatsByOrg {
+  id: ID!
+  name: String!
+  numSucceededTasks: Int!
+  totalTasks: Int!
+  totalHumanSecondsSaved: Int!
+  totalExecutions: Int!
+  updatedAt: String!
+  orgId: ID!
+}
+```
+
+**Is** `where` **or** `search` **mandatory?**\
+Neither is used. `orgId`, `startDate` and `endDate` are all required.
+
+* Use `YYYY-MM-DD` for dates. Both dates are included in the range.
+* Results include the organization and all organizations under it.
+* Each row is one workflow in one organization. A workflow that ran in several organizations appears once per organization, not summed.
+* `id` and `name` are the workflow's. `totalHumanSecondsSaved` is time saved in seconds.
+
+</details>
+
 {% hint style="info" %}
 Each of the mutation expanders below contains information that includes the necessary updates you'll need to make for use of the mutation. Be sure to reference this information accordingly.
 {% endhint %}
@@ -4378,6 +4483,56 @@ variable_values:
       resourceName: "server"
   replace: false
 fields: "id, optionLabel, optionValue"
+```
+
+</details>
+
+<details>
+
+<summary><code>runWorkflowForOptions</code>-Runs an options generator workflow and returns its options.</summary>
+
+**GraphQL schema**
+
+```graphql
+runWorkflowForOptions(
+  workflowId: ID!
+  triggerId: ID
+  orgId: ID!
+  inputContext: JSON!
+  input: JSON!
+  skipCache: Boolean = false
+): WorkflowOptionsResponse
+
+type WorkflowOptionsResponse {
+  executionId: ID
+  cachedOptions: [JSON]
+}
+```
+
+**Necessary modifications**
+
+* `workflowId`: an options generator workflow available to that organization.
+* `orgId`: the organization to run for. It must be your organization or one you manage.
+* `inputContext`: required but not used. Pass `{}`.
+* `input`: the workflow's input. Pass `{}` if it has none.
+* `triggerId`: optional. The trigger must be active for that organization.
+* If the options are cached, the response has `cachedOptions`. Otherwise the workflow runs and the response has `executionId`, and the options are in that run's results.
+* `skipCache: true` always runs the workflow.
+
+**Usage example**
+
+```yaml
+mutation {
+  runWorkflowForOptions(
+    workflowId: "<options workflow id>"
+    orgId: "<org id>"
+    inputContext: {}
+    input: {}
+  ) {
+    cachedOptions
+    executionId
+  }
+}
 ```
 
 </details>
@@ -4802,6 +4957,64 @@ input OrgVariableUpdateInput {
 **Necessary modifications**
 
 `orgVariables` (non-empty); each entry requires `id` and `name`.
+
+</details>
+
+<details>
+
+<summary><code>bulkUpdateOrgVariables</code>-Creates, updates or deletes multiple organization variables.</summary>
+
+**GraphQL schema**
+
+```graphql
+bulkUpdateOrgVariables(orgVariables: [OrgVariableUpdateInput!]!): [OrgVariable!]!
+
+input OrgVariableUpdateInput {
+  cascade: Boolean
+  category: OrgVariableCategory
+  id: ID
+  name: String!
+  value: String
+  orgId: ID
+  packConfigId: ID
+}
+
+enum OrgVariableCategory {
+  contact
+  general
+  secret
+  system
+}
+```
+
+**Necessary modifications**
+
+* Works like `updateOrgVariables`, and needs permission to edit organization variables.
+* Each entry needs `name` and `orgId`. Include `id` to update a specific variable.
+* Without `id`, a variable with the same `name` in that organization is updated, or a new one is created if none exists.
+* Always include `orgId`. Sending an `id` with a different `orgId` moves the variable to that organization.
+* `value: null` deletes the variable.
+* Secret variables:
+  * A `value` ending in `*****` keeps the stored secret.
+  * A secret can't be changed to another category.
+  * Leaving out `category` keeps the current category.
+
+**Usage example**
+
+```
+mutation {
+  bulkUpdateOrgVariables(
+    orgVariables: [
+      { orgId: "<org id>", name: "ticket_board", value: "Service Desk", category: general }
+      { orgId: "<org id>", name: "old_setting", value: null }
+    ]
+  ) {
+    id
+    name
+    value
+  }
+}
+```
 
 </details>
 
@@ -5799,6 +6012,46 @@ deleteTrigger(id: ID!): ID
 
 </details>
 
+<details>
+
+<summary><code>runWorkflowTrigger</code><strong>-</strong>Runs a workflow through one of its triggers, optionally for a managed organization.</summary>
+
+**GraphQL schema**
+
+```graphql
+runWorkflowTrigger(
+  triggerInstance: OrgTriggerInstanceInput!
+  workflowId: ID
+  input: JSON
+): JobRequestedResponse
+
+input OrgTriggerInstanceInput {
+  id: ID
+  isManualActivation: Boolean
+  organization: OrganizationInput
+  orgId: ID
+  lastSearchedAt: String
+  trigger: TriggerUpdateInput
+  triggerId: ID
+  state: JSON
+}
+
+type JobRequestedResponse {
+  executionId: ID!
+}
+```
+
+**Necessary modifications**
+
+* Put the trigger's ID in `triggerInstance.trigger.id`. `triggerInstance.triggerId` and `triggerInstance.id` are not used.
+* `triggerInstance.orgId`: the organization to run in. Defaults to the trigger's organization. It must be your organization or one you manage.
+* `workflowId`: optional. Defaults to the trigger's workflow.
+* `input`: an object with the workflow's input parameters.
+* Other `triggerInstance` fields are ignored.
+* Returns the `executionId` of the new run.
+
+</details>
+
 #### User mutations
 
 <details>
@@ -6107,6 +6360,97 @@ input CompletionListenerUpdateInput {
 **Necessary modifications**
 
 `id`
+
+</details>
+
+<details>
+
+<summary><code>runWorkflow</code>-Runs a workflow.</summary>
+
+**GraphQL schema**
+
+```graphql
+runWorkflow(id: ID!, orgId: ID!, input: JSON): JobRequestedResponse
+
+type JobRequestedResponse {
+  executionId: ID!
+}
+```
+
+**Necessary modifications**
+
+* `id`: the workflow's ID.
+* `orgId`: required. Set it to the workflow's organization.
+* The workflow always runs in its own organization. Passing a managed organization's ID in `orgId` does **not** run it in that organization. To run a workflow for a managed organization, use `runWorkflowTrigger` with `triggerInstance.orgId`.
+* `input`: an object with the workflow's input parameters, for example `{ "email": "user@example.com" }`.
+* Returns the `executionId` of the new run.
+
+</details>
+
+<details>
+
+<summary><code>updateWorkflow</code>-Updates an existing workflow.</summary>
+
+**GraphQL schema**
+
+```graphql
+updateWorkflow(
+  workflow: WorkflowInput!
+  trigger: TriggerCreateInput
+  comment: String
+  commentDescription: String
+  createPatch: Boolean
+  overwrite: Boolean
+  overwritePatchId: ID
+  openedAt: String
+): Workflow
+
+input WorkflowInput {
+  actionId: ID
+  clonedFromId: ID
+  cloneOverrides: JSON
+  description: String
+  humanSecondsSaved: Int
+  id: ID
+  input: [String!]
+  isSynchronized: Boolean
+  name: String
+  orgId: ID
+  output: [JSON!]
+  parameters: JSON
+  schemaVersion: String
+  tagIds: [ID!]
+  tasks: [WorkflowTaskInput!]
+  timeout: Int
+  tokens: [JSON!]
+  transitions: [WorkflowTransitionInput!]
+  triggers: [TriggerCreateInput!]
+  type: WorkflowType
+  unpackedFromId: ID
+  userPriority: Int
+  varsSchema: JSON
+  version: String
+  notes: [WorkflowNoteInput!]
+  inputSchema: JSON
+  outputSchema: JSON
+  metadata: JSON
+}
+
+```
+
+**Necessary modifications**
+
+* `workflow.id` is required: the workflow to update.
+* Only the fields you send are changed, with these exceptions:
+  * `tasks` replaces the whole task list. Any existing task that isn't in the list is deleted. Leave `tasks` out to keep the current tasks. Transitions are saved through each task's `next` field.
+  * `notes` replaces all notes the same way.
+  * `tagIds` replaces all tags.
+  * `parameters` replaces the workflow's input parameters. Workflows that call this one as a sub-workflow are updated to match, and inputs for removed parameters are dropped.
+* These are ignored by `updateWorkflow`: the top-level `trigger` argument, and `workflow.triggers`, `transitions`, `tokens`, `version`, `schemaVersion`, `actionId` and `orgId`. Use `createTrigger` / `updateTrigger` for triggers. A workflow can't be moved to another organization.
+* `timeout` must be at least the longest task timeout.
+* `createPatch: true` saves a version in the workflow's history, with `comment` and `commentDescription`, so the change can be reviewed or rolled back. Recommended.
+* `openedAt`: optional. The time you read the workflow, in milliseconds since epoch, as a string. If the workflow was saved after that time, the update fails with a version conflict unless `overwrite: true` is set. Leave it out to skip the check.
+* `overwritePatchId` is used by the workflow builder. Leave it out.
 
 </details>
 
