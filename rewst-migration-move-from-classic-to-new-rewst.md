@@ -96,7 +96,7 @@ Your Rewst Classic account isn't changed by migration. Nothing will be deleted o
 
 </details>
 
-## Additional FAQs for migration
+## Additional FAQs and troubleshooting for migration
 
 ### Access and permissions
 
