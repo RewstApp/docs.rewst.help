@@ -474,6 +474,10 @@
   * [Bulk onboarding with Agent Smith](documentation/agent-smith/bulk-onboarding-with-agent-smith.md)
 * [Rewst workflow Engine Next upgrade: Beta guide](documentation/rewst-workflow-engine-next-upgrade-beta-guide.md)
 
+***
+
+* [Rewst migration: Move from Classic to new Rewst](rewst-migration-move-from-classic-to-new-rewst.md)
+
 ## Security
 
 * [Incoming and outgoing domains and IPs - Rewst Classic](security/security-policy.md)
