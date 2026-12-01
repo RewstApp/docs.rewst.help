@@ -22,7 +22,7 @@ Organization migration was released on December 2, 2026.
 
 Upcoming migration releases include:
 
-* Users and permissions
+* Users and roles
 * Org variables
 * Integration configurations
 * Automations: workflows, forms, templates, triggers
