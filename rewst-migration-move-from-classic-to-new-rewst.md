@@ -18,7 +18,7 @@ Which schedule for migration that you choose is entirely up to you and your MSP.
 
 ## What Rewst migration capabilities have been released so far?
 
-Organization migration was released on <mark style="color:$danger;">DATE HERE.</mark>
+Organization migration was released on December 2, 2026.
 
 Upcoming migration releases include:
 
