@@ -63,7 +63,7 @@ Your Rewst Classic account isn't changed by migration. Nothing will be deleted o
 4. Click **Connect**.
 5. Sign in to new Rewst as an Owner of your top, MSP-level organization.
 6. Allow Rewst to return you to Rewst Classic.
-7. Check the following under Link these two accounts?:
+7. Check the following information under **Link these two accounts?**:
    1. The Rewst Classic organization name
    2. The new Rewst organization name
    3. The region of each account&#x20;
@@ -73,7 +73,7 @@ Your Rewst Classic account isn't changed by migration. Nothing will be deleted o
    1. To link a different new Rewst account, sign out of new Rewst first, then connect again. Otherwise new Rewst may sign you straight back in as the same account.
 10. Click **Start** in the Copy client orgs step. You'll see your Rewst Classic org tree with indicators of what will happen to each org. Your choices are saved when you start the copy, so you can leave the page and come back once copy is initiated.
     1. Enabled orgs are checked and will be copied.
-    2. Disabled orgs will be left out. Check their boxes to include them.&#x20;
+    2. Disabled orgs will be left out. Select their checkboxes to include them.&#x20;
     3. If you uncheck a parent org, its children are also left out of migration.
     4. Needs a new name: two child orgs under the same parent org would have the same name in new Rewst. Names are compared ignoring case. Rename one of the orgs to clear this error. If you rename the org in new Rewst, this won't change the name in Rewst Classic. Names must:
        1. Be 255 characters or fewer
@@ -196,7 +196,7 @@ For linking, no. It's revoked as soon as Rewst has confirmed your organization. 
 
 <summary>Why are some orgs unchecked by default?</summary>
 
-Disabled orgs in Rewst Classic are left out by default. Check them off if you want them in new Rewst. They're also left out if their parent is left out.
+Disabled orgs in Rewst Classic are left out by default. Select their checkboxes if you want them in new Rewst. They're also left out if their parent is left out.
 
 </details>
 
@@ -244,7 +244,7 @@ Nothing. It stays in new Rewst. The preview lists it as deleted since copy.
 
 <summary>Can I copy just a few orgs now and the rest later?</summary>
 
-Yes. Copy the ones you want, then come back, check off more, and re-run. Orgs already copied are skipped.
+Yes. Copy the ones you want, then come back, select more checkboxes, and re-run. Orgs already copied are skipped.
 
 </details>
 
