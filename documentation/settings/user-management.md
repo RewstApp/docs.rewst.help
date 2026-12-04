@@ -37,15 +37,15 @@ Currently, each user can only be associated with one Rewst organization. When ad
 
 ### Admin approval for admin user invites
 
-Admin approval keeps a person in control of who becomes an admin in your organization. When an invite would give someone the Admin role, and it wasn't sent by an admin, an existing admin of your organization approves it before the invitation email goes out. Invites for any other role, such as Member or a custom role, never need approval.
+Admin approval keeps a person in control of who becomes an admin in your organization. When an invite would give someone the admin role, and it wasn't sent by an admin, an existing admin of your organization approves it before the invitation email goes out. Invites for any other role, such as member or a custom role, never need approval.
 
 ##### When an invite needs approval
 
-| Who creates the invite                                        | Invite with the Admin role                       | Invite with any other role |
-| ------------------------------------------------------------- | ------------------------------------------------ | -------------------------- |
-| An admin of your organization                                 | Sent right away. Creating it counts as approval. | Sent right away            |
-| A user who isn't an admin                                     | Waits for approval                               | Sent right away            |
-| A workflow (for example, the **Invite User to Rewst** action) | Waits for approval                               | Sent right away            |
+| Who creates the invite        | Invite with the Admin role                       | Invite with any other role |
+| ----------------------------- | ------------------------------------------------ | -------------------------- |
+| An admin of your organization | Sent right away. Creating it counts as approval. | Sent right away            |
+| A user who isn't an admin     | Waits for approval                               | Sent right away            |
+| A workflow                    | Waits for approval                               | Sent right away            |
 
 If your organization doesn't have any admin users yet, an admin invite from a workflow is sent right away, so a new organization can get its first admin.
 
