@@ -35,6 +35,53 @@ Adding a user to Rewst won’t send out an invite to the user, but whitelists th
 
 Currently, each user can only be associated with one Rewst organization. When adding a user to your organization, they'll have access to all of your top-level and customer organizations. Adding a customer will only give them access to their company information.
 
+### Admin approval for admin user invites
+
+Admin approval keeps a person in control of who becomes an admin in your organization. When an invite would give someone the Admin role, and it wasn't sent by an admin, an existing admin of your organization approves it before the invitation email goes out. Invites for any other role, such as Member or a custom role, never need approval.
+
+##### When an invite needs approval
+
+| Who creates the invite                                        | Invite with the Admin role                       | Invite with any other role |
+| ------------------------------------------------------------- | ------------------------------------------------ | -------------------------- |
+| An admin of your organization                                 | Sent right away. Creating it counts as approval. | Sent right away            |
+| A user who isn't an admin                                     | Waits for approval                               | Sent right away            |
+| A workflow (for example, the **Invite User to Rewst** action) | Waits for approval                               | Sent right away            |
+
+If your organization doesn't have any admin users yet, an admin invite from a workflow is sent right away, so a new organization can get its first admin.
+
+##### What happens while an invite waits for approval
+
+* The invite appears on **Settings > Users** with the status **Approval Pending**, listed above other invites and users.
+* The invitation email isn't sent yet, and **(Re)send invitation email** isn't available for that invite.
+* Every admin in the organization gets an email titled `Admin User Invite Requires Approval`, with the invited email address and a Manage Approval Request button that opens **Settings > Users**.
+* Admins see an Admin Approval Required banner in Rewst with a **Review Now** button.
+
+##### Approve or reject an invite
+
+**Who can approve:** admins of the organization. Approval always comes from a person, so a workflow can't approve an invite, including one it created.
+
+**To approve:**
+
+1. Navigate to **Settings > Users**, or click **Review Now** on the banner, or **Manage Approval Request** in the email.
+2. Find the invite with the status of Approval Pending.
+3. Click **Approve User**.
+
+The invitation email is sent at that moment, and the invite's status changes to `Invite Pending` until the user accepts it.
+
+**To reject:**&#x20;
+
+Click **Delete** on the invite. The invited user doesn't receive an email.
+
+##### Invite users from workflows
+
+Use the built-in [Rewst ](../automations/actions-in-rewst/#rewst-actions)actions to manage invites in workflows:
+
+* Invite User to Rewst
+* List User Invites to Rewst
+* Delete User Invite
+
+Invites for non-Admin roles are sent right away. Invites with the Admin role wait for an admin to approve them, as described above, so plan for that step in onboarding workflows that create admins.
+
 ## Add a user to a parent organization
 
 To give a user at your organization access, first double check that the selected organization in the org selector is set to your organization.

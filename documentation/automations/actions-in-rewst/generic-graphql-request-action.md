@@ -38,17 +38,17 @@ The Rewst Classic GraphQL generic request action is used for making authenticate
 
 Make your choices in the Parameters tab of the action's settings to set it up in your workflow:
 
-* **Operation type**: Choose the type of GraphQL operation, **query** or **mutation**
-* **Graph operation**: The name of the specific GraphQL operation to execute
+* Operation type: Choose the type of GraphQL operation, query or mutation
+* Graph operation: The name of the specific GraphQL operation to execute
   * Uses the Graph Operations reference
   * Options in the drop-down list will dynamically populate based on your selected operation type
-* **Variable values**: Variables to pass to the GraphQL operation
+* Variable values: Variables to pass to the GraphQL operation
   * JSON object type, but can be passed via Jinja
   * Contains the input parameters for the selected operation
-* **Response fields**: Enter text into this field to specify the fields to include in the GraphQL response
+* Response fields: Enter text into this field to specify the fields to include in the GraphQL response
   * Only provide the inner content, as it will be wrapped in curly braces
   * Example, `id orgName email { name }`
-* **Raw query**: The complete raw GraphQL query string to execute
+* Raw query: The complete raw GraphQL query string to execute
   * An advanced alternative to using the other fields and selectors in the Parameters tab
   * Allows for full control over query structure
 
@@ -77,13 +77,13 @@ The set of fields exposed in each `<Object>WhereInput` type is hand-curated by R
 
 Use `search` whenever you need anything other than strict equality, or any time the field you want to filter on isn't exposed by `where`.
 
-Example: `isEnabled` is not on `OrganizationWhereInput`, but it **is** on `OrganizationSearchInput`.
+Example: `isEnabled` is not on `OrganizationWhereInput`, but it is on `OrganizationSearchInput`.
 
 ### Admin approval process: User invites
 
-When a workflow sends a regular user invite, it goes out immediately. An invite that grants the Admin role is held until a human admin in your organization approves it, and only then is the invite email sent. This makes sure a person signs off on every new admin.&#x20;
+When a workflow sends a regular user invite, it goes out immediately. An invite that grants the Admin role is held until a human admin in your organization approves it, and only then is the invite email sent. This makes sure a person signs off on every new admin. Read more about admin approval [here](../../settings/user-management.md#admin-approval-for-admin-user-invites).&#x20;
 
-Admins approve pending invites from the org's user invites list. You can't turn admin approval off, because it's part of how Rewst works. Regular invites aren't affected, and an admin invite goes out as soon as it's approved. The one exception is temporary enablement. If an organization opts-in to have user, invite or role operations enabled for Generic GraphQL, its workflows can change users' roles and manage users without admin approval. Before Rewst enables this, an admin of the organization must confirm that they accept that risk.
+User invite and user management operations, such as `userInvites`, `createUserInvite`, `deleteUserInvite` and `createUser`, aren't available in the Generic GraphQL Request action by default. To manage invites in a workflow, use the [Invite User to Rewst](rewst-actions.md#invite-user-to-rewst-action), [List User Invites to Rewst](rewst-actions.md#list-user-invites-to-rewst-action) and [Delete User Invite](rewst-actions.md#delete-user-invite-action) actions. If your workflows need one of these operations through Generic GraphQL, an admin of your organization can contact Rewst Support to request that specific operations be enabled for your organization. Admin approval still applies to invites created this way.&#x20;
 
 ## Generic GraphQL request action usage examples
 
