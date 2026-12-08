@@ -219,7 +219,7 @@ This tab contains the toggle to enable or disable [Rewst support write access](.
 
 ## Legacy form trigger settings
 
-Prior to <mark style="color:$danger;">DATE OF RELEASE HERE</mark>, Rewst Classic operated on an older, less granular roles and permission system. The documentation in this page covers our new system. If you set up a workflow with a form trigger before the release of the new system, you have two options for how to handle your form trigger permissions.
+Prior to December 9 2026, Rewst Classic operated on an older, less granular roles and permission system. The documentation in this page covers our new system. If you set up a workflow with a form trigger before the release of the new system, you have two options for how to handle your form trigger permissions.
 
 * If you do nothing, form triggers for workflows that you already set up will display a yellow Legacy label on their configuration menu. This label is designated by Rewst and denotes that it follows the old system; it's not a setting that you can turn on or off in the configuration form. Nothing will change with this trigger or the form's permissions.
 * If you wish to sunset the old permission system and adopt the new more granular one, you'll need to update on a workflow-by-workflow basis. There's no way to mass swap for all workflows.\
