@@ -236,13 +236,23 @@ This ensures that users always land on the right form instance without needing t
 
 ### Form permissions
 
-Click <img src="../../../.gitbook/assets/Screenshot 2026-11-19 at 11.06.28 AM.png" alt="" data-size="line">in the top right corner of the Form Builder screen to open the specific permissions for that form. The three Member, Editor, and Owner tabs each contain the same fields with those settings to be applied to that role.
+Click <img src="../../../.gitbook/assets/Screenshot 2026-11-19 at 11.06.28 AM.png" alt="" data-size="line">in the top right corner of the Form Builder screen to open the specific permissions for that form. There are three tabbed submenus for form permissions.
 
-* Enter the roles you wish to apply to the form.
-* Enter the organizations you want to access the form.
-* The Organizations & All Sub-Organizations drop-down selector
-* The Exclude Organizations drop-down selector
-* The Check Authorization submenu lets you pick a user to check if that individual has access to the form.&#x20;
+#### Users
+
+This tab is used to give or deny access to specific form permissions to individual users. Use the toggles to select your granular access permissions for individual users. The Search Users field can be used to narrow down the list. The Organization drop-down selector determines which organization the user list is pulled from to display.
+
+<figure><img src="../../../.gitbook/assets/Screenshot 2026-11-19 at 11.20.46 AM.png" alt=""><figcaption></figcaption></figure>
+
+#### Roles
+
+This tab controls which Rewst roles have permission to interact with the form. It governs in-platform access — i.e., who can view, edit, delete, clone, or manage access for the form within the Rewst UI itself. Use the toggles to select your granular access permissions for each role and ability.
+
+<figure><img src="../../../.gitbook/assets/Screenshot 2026-11-19 at 11.18.22 AM.png" alt="" width="341"><figcaption></figcaption></figure>
+
+#### Triggers
+
+This tab contains a list of all form submission triggers attached to the form. Triggers are attached in the [Workflow Builder Canvas](../workflows/workflow-builder-how-to-set-up-a-workflow.md).
 
 ### Dates in forms
 

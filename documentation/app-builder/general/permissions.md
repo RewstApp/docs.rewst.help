@@ -25,7 +25,7 @@ Permissions flow downward: Organization → App → Page
 
 ### Roles and organizations work together
 
-Custom roles must be created in an organization, typically the parent org where the app resides. A user may only access an app or page if they have both a role and that role assigned within an authorized organization. If a custom role is created in the parent organization, users in child organizations can receive that role as long as their child organization is authorized for the app.
+Custom roles must be created in an organization, typically the parent org where the app resides. A user may only access an app or page if they have both a role and that role assigned within an authorized organization. If a custom role is created in the parent organization, users in child organizations can receive that role as long as their child organization is authorized for the app. Learn more about creating custom roles in our permissions menu documentation [here](../../settings/roles.md).&#x20;
 
 {% hint style="warning" %}
 There are current UI inconsistencies related to how roles are displayed:
