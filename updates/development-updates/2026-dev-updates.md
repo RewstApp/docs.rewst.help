@@ -12,6 +12,70 @@ As of 2026, our Dev updates now include our Crate Marketplace updates in the sam
 {% endhint %}
 
 {% updates format="numeric" %}
+{% update date="2026-12-11" %}
+## 💻 December 11, 2026 - Dev update
+
+
+
+<details>
+
+<summary><strong>New features and items</strong></summary>
+
+* **Forms**
+  * Limited the Form Permissions drawer to external view for child organization roles.
+* **General**
+  * Released Granular Permissions to all customers. Admins can create custom roles and control what each user can access from **Settings > Permissions**, with an in-app guide and no change to anyone's current access.
+  * Released Move to new Rewst, the first migration tool.  Admins who already have new Rewst can link their Classic account and copy their customer organizations, nesting included, without changing anything in Rewst Classic.
+  * Updated the Users tab for system roles to list only your current organization's users, and labeled Rewst-created accounts as System account.
+* **Integrations**
+  * Updated ConnectWise Platform actions to use current API routes instead of the legacy V1 routes.
+  * Updated Huntress actions to use the action's timeout instead of a fixed 5-second limit.
+* **Workflows**
+  * Added a Names filter to the List Organization Variables action.
+  * Hid the Run For tab on trigger types that can't run for managed organizations.
+
+</details>
+
+<details>
+
+<summary><strong>Bug fixes and chores</strong></summary>
+
+* **Forms**
+  * Fixed App Builder Template and Form components not loading for users granted access from the Permissions tab.
+* **General**
+  * Fixed custom roles saved on the legacy Permissions page losing access when the organization switched to Granular Permissions.
+  * Fixed finding a form by name under Granular Permissions so it returns only forms the user can view.
+  * Fixed the organization variable count shown to non-staff users.
+  * Updated third-party dependencies to resolve security advisories.
+* **Integrations**
+  * Fixed OAuth integration re-authorization failing with a "Header value is too long" error.
+  * Fixed the Microsoft Cloud bundle showing Expired Tokens for integrations whose tokens were still valid.
+  * Fixed ConnectWise Platform endpoint custom field updates clearing blank values.
+  * Fixed ConnectWise PSA list actions dropping earlier pages when a later page returned more rows than requested.
+* **Workflows**
+  * Fixed the json\_dump filter crashing on deeply nested, repeated lists.
+  * Fixed the List Forms action returning only some of the forms a user is permitted to see under Granular Permissions.
+  * Fixed RoboRewsty repeating tool results after it failed to read a saved checkpoint.
+  * Fixed With Items tasks with a concurrency of 2 or more skipping items or continuing after a failed wave.
+  * Fixed a With Items task waiting to start while a task on another path was still running.
+  * Fixed join tasks reached from several branches not running again for each later branch.
+  * Fixed the WORKFLOW variable in a sub-workflow reading the parent workflow instead of its own.
+  * Fixed runs not failing at an unhandled task failure when the only other tasks were waiting.
+  * Fixed cancelling a run-as sub-workflow so it cancels the workflow it actually runs as.
+  * Fixed sub-workflow runs continuing after their workflow was deleted.
+
+</details>
+
+<details>
+
+<summary><strong>Coming soon</strong></summary>
+
+* Redesigned Workflow Results list and Run Details pages with failure reasons at a glance, a Failures panel covering every failed task across sub-workflows, retry history, wait and execution times, and easier navigation through run trees.
+* Copying integration configurations and organization variables from Rewst Classic to new Rewst.
+
+</details>
+{% endupdate %}
+
 {% update date="2026-11-20" %}
 ## 💻 November 20, 2026 - Dev update
 

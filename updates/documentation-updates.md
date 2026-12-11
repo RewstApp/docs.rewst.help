@@ -11,7 +11,16 @@ To subscribe to this feed, click **RSS feed** in the top right corner of the pag
 {% endhint %}
 
 {% updates format="numeric" %}
-{% update date="2026-11-19" %}
+{% update date="2026-12-11" %}
+## ✍️ December 11, 2026 - Recently updated documentation
+
+* [Updated documentation for our generic GraphQL request action](../documentation/automations/actions-in-rewst/generic-graphql-request-action.md)
+* [Documentation for our newly released Rewst migration feature for organizations](../rewst-migration-move-from-classic-to-new-rewst.md)
+* [Documentation for the Admin user invites approval process](../documentation/settings/user-management.md#admin-approval-for-admin-user-invites)
+* [Updated documentation to reflect our new granular permissions features](../documentation/settings/roles.md)
+{% endupdate %}
+
+{% update date="2026-11-20" %}
 ## ✍️ November 20, 2026 - Recently updated documentation
 
 * [Updated documentation on permissions set in Form Builder](../documentation/automations/forms/intro-to-forms.md#form-permissions)
