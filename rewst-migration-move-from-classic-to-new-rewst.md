@@ -20,10 +20,11 @@ Which schedule for migration that you choose is entirely up to you and your MSP.
 
 Organization migration was released on December 2, 2026.
 
+Organization variable migration was released on December 16, 2026.
+
 Upcoming migration releases include:
 
 * Users and roles
-* Org variables
 * Integration configurations
 * Automations: workflows, forms, templates, triggers
 
@@ -33,7 +34,7 @@ Upcoming migration releases include:
 Your Rewst Classic account isn't changed by migration. Nothing will be deleted or disabled in Rewst Classic.
 {% endhint %}
 
-#### Organizations
+### Organizations
 
 * Your top-level organization is your MSP org, the one directly under Rewst. Every org below it is a child org, also known as a customer org, however deeply it's nested. The copying process keeps that nesting and will replicate it in new Rewst.
 * Linking is one-to-one at any one time. A Classic account can link to one new Rewst organization, and that new Rewst organization can link to only that Classic account.
@@ -41,9 +42,33 @@ Your Rewst Classic account isn't changed by migration. Nothing will be deleted o
 * Rewst doesn't store your new Rewst sign-in information after linking. It's used only to confirm which organization you are, then is revoked.
 * Every copied org is created in new Rewst as a customer org, which limits some features. If part of your Rewst Classic tree should be its own MSP in new Rewst, we suggest you not copy organizations for migration and instead set up orgs manually in new Rewst.
 
+### Organization variables
+
+* Migration only adds. A re-run copies what isn’t in new Rewst yet, never overwrites or deletes anything, and never changes Classic.
+* General and contact variables are copied from Classic to new Rewst, for the MSP and every child org copied in the orgs step. System variables that aren't tied to an integration become general variables.&#x20;
+* Values are copied as text, exactly as they are in Classic. Workflows that read them with `fromjson` keep working as before.
+* Variables on disabled organizations are also copied to new Rewst.
+* Cascading variables become shared variables in new Rewst. The preview shows which orgs inherit each one.
+* Migration starts with a preview. Nothing is copied until the admin starts the copy.
+* A value changed in Classic after the copy is not updated in new Rewst. Change it in new Rewst by hand.
+
+##### Issues flagged in preview
+
+* New Rewst uses the nearest value. If the Parent and child org in the middle both cascade a variable with the same name, orgs below the middle org get the middle org's value. The preview flags these names for you.
+* Secrets are not copied. The preview lists them as "Re-enter in new Rewst" and you'll need to add them in new Rewst by hand.
+* Integration variables will move with the to-be-released integrations step, not this one. The preview lists them as "With integrations".&#x20;
+* Values over about 1 MB can't be copied. The preview lists them as "Can't copy".
+* Names with spaces at the start or end, or names that aren't simple identifiers, are flagged in the preview and not copied silently.
+
+##### After the copy
+
+* The results page lists each variable as copied, unchanged or failed, with a reason.
+* The changes check shows which copied variables now differ between Classic and new Rewst. Secrets aren't compared, and variables that only exist in new Rewst aren't shown.
+* If a new Rewst org was deleted or moved after the orgs step, its variables fail; the results explain why and what to do.
+
 ## Migration prerequisites
 
-* You must be an Admin of your top, MSP-level organization in Rewst Classic. Only Admins whose own org is the top-level org can connect accounts, save choices, or start a copy. Admins of client orgs, delegated or managing partners can't.
+* You must be an Admin of your top, MSP-level organization in Rewst Classic. Only Admins whose own org is the top-level org can connect accounts, save choices, or start a copy. Admins of child orgs, delegated or managing partners can't.
 * You must have a contract with Rewst for new Rewst, and have completed initial platform setup.
 * You must be an Owner of your top, MSP-level organization in new Rewst, which gives you API access level permissions. You'll sign in to new Rewst during linking and again for each copy. Sign in as an Owner of your top-level organization, not a child organization.
 
@@ -93,6 +118,32 @@ Your Rewst Classic account isn't changed by migration. Nothing will be deleted o
     1. Orgs already copied are skipped, not duplicated.
     2. Pending and failed orgs are tried again.
     3. You'll sign in to new Rewst again for each run.
+
+</details>
+
+### Organization variables&#x20;
+
+<details>
+
+<summary>Organization variables migration instructions</summary>
+
+{% hint style="info" %}
+The option to migrate org variables will only be possible once you've migrated your organizations. If you attempt to copy org variables first, Rewst will display an error message and prevent you from proceeding with migration.
+{% endhint %}
+
+1. Ensure that your child orgs have been copied and are checked as completed in the migration screen.
+2. Click **Start** next to **Copy org variables**.
+
+<figure><img src=".gitbook/assets/image (97) (1).png" alt=""><figcaption></figcaption></figure>
+
+3.  Rewst will generate the preview list of all org variables. Note which ones you'll need to copy over manually. Reference the section of this document titled [#issues-flagged-in-preview](rewst-migration-move-from-classic-to-new-rewst.md#issues-flagged-in-preview "mention") for a list of what the statuses mean.<br>
+
+    <figure><img src=".gitbook/assets/image (107).png" alt=""><figcaption></figcaption></figure>
+4. Click **Copy n variables** when ready to initiate copying.
+5. Allow Rewst to run the copying procedure.
+6.  View the copy report. <br>
+
+    <figure><img src=".gitbook/assets/image (110).png" alt=""><figcaption></figcaption></figure>
 
 </details>
 
