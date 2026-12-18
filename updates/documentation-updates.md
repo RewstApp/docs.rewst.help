@@ -11,6 +11,13 @@ To subscribe to this feed, click **RSS feed** in the top right corner of the pag
 {% endhint %}
 
 {% updates format="numeric" %}
+{% update date="2026-12-18" %}
+## ✍️ December 18, 2026 - Recently updated documentation
+
+* [Documentation for our new migration features to migrate Rewst Classic org variables into new Rewst](../rewst-migration-move-from-classic-to-new-rewst.md)
+* [Updated documentation for our Results page](../documentation/automations/results.md)
+{% endupdate %}
+
 {% update date="2026-12-11" %}
 ## ✍️ December 11, 2026 - Recently updated documentation
 

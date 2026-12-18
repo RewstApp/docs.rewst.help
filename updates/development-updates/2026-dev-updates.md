@@ -12,6 +12,57 @@ As of 2026, our Dev updates now include our Crate Marketplace updates in the sam
 {% endhint %}
 
 {% updates format="numeric" %}
+{% update date="2026-12-18" %}
+## 💻 December 18, 2026 - Dev update
+
+<details>
+
+<summary><strong>New features and items</strong></summary>
+
+* **General**
+  * Released copying organization variables from Rewst Classic to new Rewst.
+  * Added an "Include child org users" option to Add Users on This Org roles, including pending invitations from child organizations.
+  * Added an explanation of App Builder setup to Child Orgs roles.
+  * Linked the Permissions page Documentation button to the Roles documentation.
+  * Updated the region notice on the Move to new Rewst link confirmation screen.
+* **Integrations**
+  * Updated action timeout errors to name the timeout and the host that didn't respond.
+* **Workflows**
+  * Redesigned Workflow Results list and Run Details pages with failure reasons at a glance, a Failures panel covering every failed task across sub-workflows, retry history, wait and execution times, and easier navigation through run trees.
+
+</details>
+
+<details>
+
+<summary><strong>Bug fixes and chores</strong></summary>
+
+* **Forms**
+  * Fixed sub-organization users landing on No Access when opening a shared form.
+* **General**
+  * Fixed Support Staff being unable to view Settings > Permissions, which is read-only for them again.
+  * Fixed a deleted organization with active sub-organizations blocking cleanup of other deleted organizations.
+* **Integrations**
+  * Fixed Autotask list actions returning incomplete results for large pages.
+* **Workflows**
+  * Fixed synchronized clone triggers losing their Run For activation after a crate sync.
+  * Fixed Update Configuration recreating a deleted crate's primary workflow under a sub-workflow's name.
+  * Fixed sub-workflows losing their final status when their completion replayed.
+  * Fixed runs with a long chain of sub-workflows getting stuck.
+  * Fixed brief engine stalls failing runs.
+  * Fixed runs stalling when a workflow worker got stuck; the worker now restarts automatically.
+  * Fixed the Results page failing to load secrets for large runs across managed organizations.
+
+</details>
+
+<details>
+
+<summary><strong>Coming soon</strong></summary>
+
+* Copying integration configurations from Rewst Classic to new Rewst.
+
+</details>
+{% endupdate %}
+
 {% update date="2026-12-11" %}
 ## 💻 December 11, 2026 - Dev update
 
